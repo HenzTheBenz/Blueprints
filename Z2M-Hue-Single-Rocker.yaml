@@ -1,0 +1,417 @@
+blueprint:
+  name: "Z2M Philips Hue Wall Switch (single_rocker) – Toggle Light mit Zeitprofilen + Feiertag/Sonntag"
+  description: >
+    Zigbee2MQTT (Z2M) Philips Hue Wall Switch Module im device_mode "single_rocker":
+    Reagiert NUR auf ein definiertes Action-Event (z.B. left_press) und toggelt ein Licht.
+    Beim Einschalten werden Farbtemperatur (Kelvin), Helligkeit (%) und Transition (Sekunden)
+    anhand von 4 Zeitslots gesetzt – getrennt für Normal-Tag und Feiertag/Sonntag.
+  domain: automation
+  input:
+    z2m_action_topic:
+      name: Z2M Action Topic
+      description: Z.B. zigbee2mqtt/Schalter Leonie/action
+      selector:
+        text: {}
+    press_payload:
+      name: Action Payload (Press)
+      description: Z.B. left_press (wird getriggert; left_press_release wird absichtlich ignoriert)
+      default: left_press
+      selector:
+        text: {}
+    target_light:
+      name: Ziel-Licht
+      selector:
+        entity:
+          domain: light
+    holiday_boolean:
+      name: Feiertag/Sonntag Boolean
+      description: ON = Feiertag oder Sonntag, OFF = normaler Tag
+      selector:
+        entity:
+          domain: input_boolean
+
+    # ---------- NORMALTAG (4 Slots) ----------
+    normal_1_start:
+      name: Normal Slot 1 Start (HH:MM)
+      default: "06:00"
+      selector:
+        text: {}
+    normal_1_kelvin:
+      name: Normal Slot 1 Kelvin (2700-6000)
+      default: 3000
+      selector:
+        number:
+          min: 2700
+          max: 6000
+          step: 1
+          mode: box
+    normal_1_brightness:
+      name: Normal Slot 1 Helligkeit (%)
+      default: 60
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+          mode: slider
+    normal_1_transition:
+      name: Normal Slot 1 Transition (Sek.)
+      default: 0.5
+      selector:
+        number:
+          min: 0
+          max: 30
+          step: 0.1
+          mode: box
+
+    normal_2_start:
+      name: Normal Slot 2 Start (HH:MM)
+      default: "10:00"
+      selector:
+        text: {}
+    normal_2_kelvin:
+      name: Normal Slot 2 Kelvin (2700-6000)
+      default: 4000
+      selector:
+        number:
+          min: 2700
+          max: 6000
+          step: 1
+          mode: box
+    normal_2_brightness:
+      name: Normal Slot 2 Helligkeit (%)
+      default: 80
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+          mode: slider
+    normal_2_transition:
+      name: Normal Slot 2 Transition (Sek.)
+      default: 0.5
+      selector:
+        number:
+          min: 0
+          max: 30
+          step: 0.1
+          mode: box
+
+    normal_3_start:
+      name: Normal Slot 3 Start (HH:MM)
+      default: "17:00"
+      selector:
+        text: {}
+    normal_3_kelvin:
+      name: Normal Slot 3 Kelvin (2700-6000)
+      default: 3500
+      selector:
+        number:
+          min: 2700
+          max: 6000
+          step: 1
+          mode: box
+    normal_3_brightness:
+      name: Normal Slot 3 Helligkeit (%)
+      default: 100
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+          mode: slider
+    normal_3_transition:
+      name: Normal Slot 3 Transition (Sek.)
+      default: 0.5
+      selector:
+        number:
+          min: 0
+          max: 30
+          step: 0.1
+          mode: box
+
+    normal_4_start:
+      name: Normal Slot 4 Start (HH:MM)
+      default: "22:30"
+      selector:
+        text: {}
+    normal_4_kelvin:
+      name: Normal Slot 4 Kelvin (2700-6000)
+      default: 2700
+      selector:
+        number:
+          min: 2700
+          max: 6000
+          step: 1
+          mode: box
+    normal_4_brightness:
+      name: Normal Slot 4 Helligkeit (%)
+      default: 20
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+          mode: slider
+    normal_4_transition:
+      name: Normal Slot 4 Transition (Sek.)
+      default: 2
+      selector:
+        number:
+          min: 0
+          max: 30
+          step: 0.1
+          mode: box
+
+    # ---------- FEIERTAG/SONNTAG (4 Slots) ----------
+    feier_1_start:
+      name: Feiertag Slot 1 Start (HH:MM)
+      default: "07:30"
+      selector:
+        text: {}
+    feier_1_kelvin:
+      name: Feiertag Slot 1 Kelvin (2700-6000)
+      default: 2700
+      selector:
+        number:
+          min: 2700
+          max: 6000
+          step: 1
+          mode: box
+    feier_1_brightness:
+      name: Feiertag Slot 1 Helligkeit (%)
+      default: 35
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+          mode: slider
+    feier_1_transition:
+      name: Feiertag Slot 1 Transition (Sek.)
+      default: 1
+      selector:
+        number:
+          min: 0
+          max: 30
+          step: 0.1
+          mode: box
+
+    feier_2_start:
+      name: Feiertag Slot 2 Start (HH:MM)
+      default: "11:00"
+      selector:
+        text: {}
+    feier_2_kelvin:
+      name: Feiertag Slot 2 Kelvin (2700-6000)
+      default: 3000
+      selector:
+        number:
+          min: 2700
+          max: 6000
+          step: 1
+          mode: box
+    feier_2_brightness:
+      name: Feiertag Slot 2 Helligkeit (%)
+      default: 60
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+          mode: slider
+    feier_2_transition:
+      name: Feiertag Slot 2 Transition (Sek.)
+      default: 1
+      selector:
+        number:
+          min: 0
+          max: 30
+          step: 0.1
+          mode: box
+
+    feier_3_start:
+      name: Feiertag Slot 3 Start (HH:MM)
+      default: "18:00"
+      selector:
+        text: {}
+    feier_3_kelvin:
+      name: Feiertag Slot 3 Kelvin (2700-6000)
+      default: 2700
+      selector:
+        number:
+          min: 2700
+          max: 6000
+          step: 1
+          mode: box
+    feier_3_brightness:
+      name: Feiertag Slot 3 Helligkeit (%)
+      default: 70
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+          mode: slider
+    feier_3_transition:
+      name: Feiertag Slot 3 Transition (Sek.)
+      default: 1
+      selector:
+        number:
+          min: 0
+          max: 30
+          step: 0.1
+          mode: box
+
+    feier_4_start:
+      name: Feiertag Slot 4 Start (HH:MM)
+      default: "23:00"
+      selector:
+        text: {}
+    feier_4_kelvin:
+      name: Feiertag Slot 4 Kelvin (2700-6000)
+      default: 2700
+      selector:
+        number:
+          min: 2700
+          max: 6000
+          step: 1
+          mode: box
+    feier_4_brightness:
+      name: Feiertag Slot 4 Helligkeit (%)
+      default: 15
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+          mode: slider
+    feier_4_transition:
+      name: Feiertag Slot 4 Transition (Sek.)
+      default: 3
+      selector:
+        number:
+          min: 0
+          max: 30
+          step: 0.1
+          mode: box
+
+mode: single
+max_exceeded: silent
+
+trigger:
+  - platform: mqtt
+    topic: !input z2m_action_topic
+    payload: !input press_payload
+
+variables:
+  holiday_boolean: !input holiday_boolean
+  light_entity: !input target_light
+
+  # Inputs normal
+  normal_1_start: !input normal_1_start
+  normal_1_kelvin: !input normal_1_kelvin
+  normal_1_brightness: !input normal_1_brightness
+  normal_1_transition: !input normal_1_transition
+
+  normal_2_start: !input normal_2_start
+  normal_2_kelvin: !input normal_2_kelvin
+  normal_2_brightness: !input normal_2_brightness
+  normal_2_transition: !input normal_2_transition
+
+  normal_3_start: !input normal_3_start
+  normal_3_kelvin: !input normal_3_kelvin
+  normal_3_brightness: !input normal_3_brightness
+  normal_3_transition: !input normal_3_transition
+
+  normal_4_start: !input normal_4_start
+  normal_4_kelvin: !input normal_4_kelvin
+  normal_4_brightness: !input normal_4_brightness
+  normal_4_transition: !input normal_4_transition
+
+  # Inputs feiertag
+  feier_1_start: !input feier_1_start
+  feier_1_kelvin: !input feier_1_kelvin
+  feier_1_brightness: !input feier_1_brightness
+  feier_1_transition: !input feier_1_transition
+
+  feier_2_start: !input feier_2_start
+  feier_2_kelvin: !input feier_2_kelvin
+  feier_2_brightness: !input feier_2_brightness
+  feier_2_transition: !input feier_2_transition
+
+  feier_3_start: !input feier_3_start
+  feier_3_kelvin: !input feier_3_kelvin
+  feier_3_brightness: !input feier_3_brightness
+  feier_3_transition: !input feier_3_transition
+
+  feier_4_start: !input feier_4_start
+  feier_4_kelvin: !input feier_4_kelvin
+  feier_4_brightness: !input feier_4_brightness
+  feier_4_transition: !input feier_4_transition
+
+  # Profil wählen
+  s1: "{{ feier_1_start if is_state(holiday_boolean,'on') else normal_1_start }}"
+  s2: "{{ feier_2_start if is_state(holiday_boolean,'on') else normal_2_start }}"
+  s3: "{{ feier_3_start if is_state(holiday_boolean,'on') else normal_3_start }}"
+  s4: "{{ feier_4_start if is_state(holiday_boolean,'on') else normal_4_start }}"
+
+  # Sekunden seit Mitternacht (robust)
+  now_s: "{{ now().hour * 3600 + now().minute * 60 + now().second }}"
+  s1_s: "{{ (s1[0:2] | int) * 3600 + (s1[3:5] | int) * 60 }}"
+  s2_s: "{{ (s2[0:2] | int) * 3600 + (s2[3:5] | int) * 60 }}"
+  s3_s: "{{ (s3[0:2] | int) * 3600 + (s3[3:5] | int) * 60 }}"
+  s4_s: "{{ (s4[0:2] | int) * 3600 + (s4[3:5] | int) * 60 }}"
+
+  slot: >-
+    {% if s1_s <= now_s < s2_s %} 1
+    {% elif s2_s <= now_s < s3_s %} 2
+    {% elif s3_s <= now_s < s4_s %} 3
+    {% else %} 4
+    {% endif %}
+
+  kelvin: >-
+    {% if is_state(holiday_boolean,'on') %}
+      {{ [feier_1_kelvin, feier_2_kelvin, feier_3_kelvin, feier_4_kelvin][slot|int-1] }}
+    {% else %}
+      {{ [normal_1_kelvin, normal_2_kelvin, normal_3_kelvin, normal_4_kelvin][slot|int-1] }}
+    {% endif %}
+
+  brightness: >-
+    {% if is_state(holiday_boolean,'on') %}
+      {{ [feier_1_brightness, feier_2_brightness, feier_3_brightness, feier_4_brightness][slot|int-1] }}
+    {% else %}
+      {{ [normal_1_brightness, normal_2_brightness, normal_3_brightness, normal_4_brightness][slot|int-1] }}
+    {% endif %}
+
+  transition: >-
+    {% if is_state(holiday_boolean,'on') %}
+      {{ [feier_1_transition, feier_2_transition, feier_3_transition, feier_4_transition][slot|int-1] }}
+    {% else %}
+      {{ [normal_1_transition, normal_2_transition, normal_3_transition, normal_4_transition][slot|int-1] }}
+    {% endif %}
+
+  kelvin_clamped: "{{ [2700, [kelvin | int(2700), 6000] | min] | max }}"
+  brightness_clamped: "{{ [0, [brightness | int(100), 100] | min] | max }}"
+  transition_clamped: "{{ [0, [transition | float(0), 30] | min] | max }}"
+
+action:
+  - choose:
+      - conditions:
+          - condition: state
+            entity_id: !input target_light
+            state: "on"
+        sequence:
+          - service: light.turn_off
+            target:
+              entity_id: !input target_light
+            data:
+              transition: "{{ transition_clamped }}"
+    default:
+      - service: light.turn_on
+        target:
+          entity_id: !input target_light
+        data:
+          brightness_pct: "{{ brightness_clamped }}"
+          color_temp_kelvin: "{{ kelvin_clamped }}"
+          transition: "{{ transition_clamped }}"
